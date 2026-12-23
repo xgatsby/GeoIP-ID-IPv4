@@ -50,6 +50,9 @@ func LoadValidation(path string) (*models.ValidationConfig, error) {
 	if cfg.TargetCountry == "" {
 		cfg.TargetCountry = "JP"
 	}
+	if cfg.Paths.StagingExtractedDir == "" {
+		cfg.Paths.StagingExtractedDir = filepath.Join(cfg.Paths.StagingDir, "extracted")
+	}
 	cfg.TargetCountry = strings.ToUpper(strings.TrimSpace(cfg.TargetCountry))
 	if cfg.Reconciliation.MinPrefixLen <= 0 || cfg.Reconciliation.MinPrefixLen > 32 {
 		cfg.Reconciliation.MinPrefixLen = 8
@@ -58,7 +61,7 @@ func LoadValidation(path string) (*models.ValidationConfig, error) {
 		cfg.Reconciliation.MaxPrefixLen = 32
 	}
 	if cfg.Release.SingBoxRuleSetVersion < 1 || cfg.Release.SingBoxRuleSetVersion > 3 {
-		cfg.Release.SingBoxRuleSetVersion = 2
+		cfg.Release.SingBoxRuleSetVersion = 1
 	}
 	return cfg, nil
 }
@@ -74,6 +77,7 @@ func DefaultValidationConfig() *models.ValidationConfig {
 			QuarantineInsufficientMetadata: "data/quarantine/insufficient-metadata",
 			QuarantineNeedsReview:          "data/quarantine/needs-review",
 			StagingDir:                     "data/staging",
+			StagingExtractedDir:            "data/staging/extracted",
 			NormalizedDir:                  "data/normalized",
 			ReconciledDir:                  "data/reconciled",
 			MasterDir:                      "data/master",
@@ -109,7 +113,7 @@ func DefaultValidationConfig() *models.ValidationConfig {
 		},
 		Release: models.ReleasePolicy{
 			RuleSetName:           "geoip-jp-ipv4",
-			SingBoxRuleSetVersion: 2,
+			SingBoxRuleSetVersion: 1,
 			SingBoxBinary:         "sing-box",
 			RequireSingBoxBinary:  false,
 			DefaultVersionPrefix:  "v1.0.0",

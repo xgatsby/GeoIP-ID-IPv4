@@ -11,6 +11,7 @@ paths:
   quarantine_insufficient_metadata: "data/quarantine/insufficient-metadata"
   quarantine_needs_review: "data/quarantine/needs-review"
   staging_dir: "data/staging"
+  staging_extracted_dir: "data/staging/extracted"
   normalized_dir: "data/normalized"
   reconciled_dir: "data/reconciled"
   master_dir: "data/master"
@@ -74,8 +75,8 @@ reconciliation:
 
 release:
   ruleset_name: "geoip-jp-ipv4"
-  # Format versi sing-box headless rule-set JSON (1, 2, atau 3)
-  singbox_ruleset_version: 2
+  # Format versi sing-box headless rule-set JSON (1 sudah cukup untuk ip_cidr-only)
+  singbox_ruleset_version: 1
   # Nama binary sing-box (bisa diisi path lengkap seperti C:/Tools/sing-box/sing-box.exe)
   singbox_binary: "sing-box"
   # Jika true, build akan gagal apabila binary sing-box tidak ditemukan
