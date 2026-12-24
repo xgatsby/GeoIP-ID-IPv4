@@ -43,6 +43,15 @@ GeoIP Indonesia IPv4/
 └── logs/                      # Log eksekusi pipeline
 ```
 
+## 🔗 Link sing-box Rule-Set
+
+**URL Raw GitHub untuk sing-box:**
+```
+https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geoip-id-ipv4.srs
+```
+
+Lihat [USAGE.md](./USAGE.md) untuk contoh konfigurasi lengkap sing-box.
+
 ## Penggunaan Cepat
 
 ```powershell
