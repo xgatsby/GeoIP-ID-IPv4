@@ -45,9 +45,16 @@ GeoIP Indonesia IPv4/
 
 ## 🔗 Link sing-box Rule-Set
 
-**URL Raw GitHub untuk sing-box:**
+### GeoIP Indonesia (IPv4)
+**URL Raw GitHub untuk IP-based routing:**
 ```
 https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geoip-id-ipv4.srs
+```
+
+### GeoSite Indonesia (Domains)
+**URL Raw GitHub untuk domain-based routing:**
+```
+https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geosite-indonesia.srs
 ```
 
 Lihat [USAGE.md](./USAGE.md) untuk contoh konfigurasi lengkap sing-box.

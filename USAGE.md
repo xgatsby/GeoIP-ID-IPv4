@@ -2,9 +2,16 @@
 
 ## Link Raw GitHub
 
-**URL untuk rule-set sing-box:**
+### 1. GeoIP Indonesia (IPv4)
+**URL untuk IP-based routing:**
 ```
 https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geoip-id-ipv4.srs
+```
+
+### 2. GeoSite Indonesia (Domains)
+**URL untuk domain-based routing:**
+```
+https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geosite-indonesia.srs
 ```
 
 ## Konfigurasi sing-box
@@ -21,6 +28,13 @@ https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geo
         "format": "binary",
         "url": "https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geoip-id-ipv4.srs",
         "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-id",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geosite-indonesia.srs",
+        "download_detour": "direct"
       }
     ]
   }
@@ -35,6 +49,10 @@ https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geo
     "rules": [
       {
         "rule_set": "geoip-id",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "geosite-id",
         "outbound": "direct"
       }
     ]
