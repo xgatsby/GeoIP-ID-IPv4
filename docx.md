@@ -1,12 +1,12 @@
 # **1. Project definition**
 
-# **GeoIP Japan IPv4**
+# **GeoIP Indonesia IPv4**
 
 Project direction
 
 **Professional · Advanced · Production-Ready**
 
-Sistem pengumpulan, pemeriksaan, pengolahan, validasi, dan kompilasi sumber data geolokasi IPv4 global untuk menghasilkan database GeoIP khusus Jepang yang kompatibel dengan sing-box binary rule-set (`.srs`).
+Sistem pengumpulan, pemeriksaan, pengolahan, validasi, dan kompilasi sumber data geolokasi IPv4 global untuk menghasilkan database GeoIP khusus Indonesia yang kompatibel dengan sing-box binary rule-set (`.srs`).
 
 **Prinsip desain:** Focused scope, evidence-based data, advanced validation, maintainable engineering.
 
@@ -24,23 +24,23 @@ Permasalahan yang ingin diselesaikan:
 6. Data dapat kedaluwarsa.
 7. Menghasilkan `.srs` saja tidak menjamin kualitas klasifikasi GeoIP.
 
-**Masalah inti:** Bagaimana membangun GeoIP Japan IPv4 yang mampu menerima berbagai format yang relevan, melakukan validasi dan menghasilkan rule-set sing-box.
+**Masalah inti:** Bagaimana membangun GeoIP Indonesia IPv4 yang mampu menerima berbagai format yang relevan, melakukan validasi dan menghasilkan rule-set sing-box.
 
 ## **B. Pengguna — siapa yang mengalami masalah?**
 
 Pengguna utama adalah:
 
-**Developer / maintainer GeoIP Japan IPv4**, yaitu orang yang bertanggung jawab mencari sumber data, mengelola file unduhan, menjalankan pipeline, mengevaluasi hasil, dan menerbitkan database.
+**Developer / maintainer GeoIP Indonesia IPv4**, yaitu orang yang bertanggung jawab mencari sumber data, mengelola file unduhan, menjalankan pipeline, mengevaluasi hasil, dan menerbitkan database.
 
 Pengguna akhir adalah:
 
-**Pengguna sing-box** yang menggunakan hasil `geoip-jp-ipv4.srs` dalam konfigurasi routing atau rule-set mereka.
+**Pengguna sing-box** yang menggunakan hasil `geoip-id-ipv4.srs` dalam konfigurasi routing atau rule-set mereka.
 
 Tidak diperlukan sistem multi-user, akun pengguna, dashboard administrasi, atau layanan SaaS pada tahap awal. Proyek ini dapat dimulai sebagai aplikasi pipeline lokal yang dijalankan melalui command line.
 
 ## **C. Solusi — satu atau dua kalimat**
 
-Membangun pipeline GeoIP yang dapat mengidentifikasi dan memeriksa berbagai file sumber berdasarkan format sebenarnya, struktur data, isi, provenance, lisensi, dan relevansinya terhadap IPv4 Jepang.
+Membangun pipeline GeoIP yang dapat mengidentifikasi dan memeriksa berbagai file sumber berdasarkan format sebenarnya, struktur data, isi, provenance, lisensi, dan relevansinya terhadap IPv4 Indonesia.
 
 Data yang lolos pemeriksaan akan dinormalisasi, dibandingkan, divalidasi, dan dikompilasi menjadi sing-box `.srs`, sedangkan data yang tidak memenuhi syarat akan dikarantina atau ditolak dengan alasan yang tercatat.
 
@@ -64,9 +64,9 @@ Bagian ini sangat penting untuk mencegah proyek berkembang tanpa batas.
 
 | Bukan tujuan                                                       | Alasan                                                                                            |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| GeoIP universal seluruh dunia sebagai produk akhir                 | Ruang lingkup hanya Japan IPv4. Sumbernya boleh global, tetapi output hanya Jepang.               |
+| GeoIP universal seluruh dunia sebagai produk akhir                 | Ruang lingkup hanya Indonesia IPv4. Sumbernya boleh global, tetapi output hanya Indonesia.               |
 | Database IPv6                                                      | Tidak termasuk kebutuhan proyek.                                                                  |
-| Geolokasi tingkat kota                                             | Fokus pada klasifikasi negara Jepang.                                                             |
+| Geolokasi tingkat kota                                             | Fokus pada klasifikasi negara Indonesia.                                                             |
 | Sistem ISP, residential, mobile, hosting, proxy, dan VPN detection | Klasifikasi tersebut merupakan produk berbeda dan membutuhkan sumber serta metodologi tersendiri. |
 | Mendukung seluruh format file di Internet                          | Tidak realistis dan tidak diperlukan.                                                             |
 | Membuat parser sendiri untuk semua binary                          | Gunakan parser atau tool yang tersedia apabila dapat dipercaya.                                   |
@@ -88,7 +88,7 @@ Saya mengusulkan ukuran keberhasilan berikut.
 | File identification   | Format aktual dikenali atau dinyatakan unsupported.                 |
 | Source validation     | Setiap file memperoleh keputusan dan alasan.                        |
 | IPv4 filtering        | Tidak ada IPv6 pada output.                                         |
-| Japan classification  | Setiap prefix memenuhi kebijakan klasifikasi JP.                    |
+| Indonesia classification  | Setiap prefix memenuhi kebijakan klasifikasi ID.                    |
 | Data provenance       | Setiap record dapat ditelusuri ke sumbernya.                        |
 | Normalization         | Rentang IP dapat dikonversi ke CIDR valid.                          |
 | Duplicate detection   | Tidak ada duplikasi yang tidak diperlukan.                          |

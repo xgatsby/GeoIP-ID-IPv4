@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 // TextCIDRParser membaca daftar CIDR teks polos (satu CIDR per baris, opsional komentar # atau ;).
@@ -183,9 +183,9 @@ func (p *RIRDelegatedParser) Inspect(path string, sampleSize int) (models.Inspec
 		}
 		if isCountryCode(cc) {
 			res.HasCountryMapping = true
-			if cc == "JP" {
-				res.HasJPRecords = true
-				res.JPRecords++
+			if cc == "ID" {
+				res.HasIDRecords = true
+				res.IDRecords++
 			}
 		}
 		if res.DatasetBuildDate == "" && len(strings.TrimSpace(parts[5])) == 8 {

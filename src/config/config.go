@@ -6,7 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
+
 	"gopkg.in/yaml.v3"
 )
 
@@ -98,7 +99,7 @@ func DefaultValidationConfig() *models.ValidationConfig {
 			SampleSize:                 2000,
 			RequireIPv4ForPrimary:      true,
 			RequireCountryForPrimary:   true,
-			RequireJPRecordsForPrimary: true,
+			RequireIDRecordsForPrimary: true,
 			QuarantineUnknownLicense:   true,
 			RejectNonIPv4OnlySources:   true,
 			AllowRestrictedLicense:     true,
@@ -112,7 +113,7 @@ func DefaultValidationConfig() *models.ValidationConfig {
 			ExcludeSpecialUseIPv4: true,
 		},
 		Release: models.ReleasePolicy{
-			RuleSetName:           "geoip-jp-ipv4",
+			RuleSetName:           "geoip-id-ipv4",
 			SingBoxRuleSetVersion: 1,
 			SingBoxBinary:         "sing-box",
 			RequireSingBoxBinary:  false,

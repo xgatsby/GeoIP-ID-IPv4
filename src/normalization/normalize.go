@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
 	"go4.org/netipx"
 )
 

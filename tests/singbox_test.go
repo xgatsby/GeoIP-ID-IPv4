@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"geoip-japan-ipv4/src/compiler"
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/compiler"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 func TestSingBoxCompileJSONAndDeterminism(t *testing.T) {

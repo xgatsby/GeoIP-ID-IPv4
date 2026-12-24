@@ -1,9 +1,9 @@
-# GeoIP Japan IPv4 — Validation, Reconciliation & Release Policy
+# GeoIP Indonesia IPv4 — Validation, Reconciliation & Release Policy
 # Semua ambang batas dapat diaudit dan diubah tanpa mengubah kode program.
 
 version: "1.0"
 
-target_country: "JP"
+target_country: "ID"
 
 paths:
   inbox_dir: "data/inbox/unclassified"
@@ -49,7 +49,7 @@ validation:
   # Tolak file jika tidak memiliki data IPv4 sama sekali untuk sumber geolocation
   require_ipv4_for_primary: true
   require_country_for_primary: true
-  require_jp_records_for_primary: true
+  require_id_records_for_primary: true
   # Jika metadata sumber tidak lengkap atau lisensi unknown -> REVIEW
   quarantine_unknown_license: true
   # Tolak otomatis jika file hanya berisi IPv6/domain tanpa IPv4
@@ -59,10 +59,10 @@ validation:
   allow_restricted_license: true
 
 reconciliation:
-  # Kebijakan klasifikasi prefix JP (sesuai docx.md Bagian 2):
-  #   - corroborated  : primary = JP dan minimal 1 secondary = JP
-  #   - single_source : primary = JP dan tidak ada secondary yang mencakup prefix
-  #   - conflict      : primary = JP tetapi secondary menyatakan negara != JP
+  # Kebijakan klasifikasi prefix ID (sesuai docx.md Bagian 2):
+  #   - corroborated  : primary = ID dan minimal 1 secondary = ID
+  #   - single_source : primary = ID dan tidak ada secondary yang mencakup prefix
+  #   - conflict      : primary = ID tetapi secondary menyatakan negara != ID
   include_corroborated: true
   include_single_source: true
   # Mode ketat: conflict TIDAK masuk ke rilis produksi sampai ditinjau manual
@@ -74,7 +74,7 @@ reconciliation:
   exclude_special_use_ipv4: true
 
 release:
-  ruleset_name: "geoip-jp-ipv4"
+  ruleset_name: "geoip-id-ipv4"
   # Format versi sing-box headless rule-set JSON (1 sudah cukup untuk ip_cidr-only)
   singbox_ruleset_version: 1
   # Nama binary sing-box (bisa diisi path lengkap seperti C:/Tools/sing-box/sing-box.exe)

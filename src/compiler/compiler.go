@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"geoip-japan-ipv4/src/ingestion"
-	"geoip-japan-ipv4/src/models"
-	"geoip-japan-ipv4/src/normalization"
+	"geoip-indonesia-ipv4/src/ingestion"
+	"geoip-indonesia-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/normalization"
 )
 
 // Compile menyaring dataset master sesuai kebijakan rilis, menghasilkan file

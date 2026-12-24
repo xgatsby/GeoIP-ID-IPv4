@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 // JSONParser mendukung:
@@ -68,9 +68,9 @@ func (p *JSONParser) Inspect(path string, sampleSize int) (models.InspectionResu
 		}
 		if r.CountryCode != "" {
 			res.HasCountryMapping = true
-			if r.CountryCode == "JP" {
-				res.HasJPRecords = true
-				res.JPRecords++
+			if r.CountryCode == "ID" {
+				res.HasIDRecords = true
+				res.IDRecords++
 			}
 		}
 		if r.ASN != "" {

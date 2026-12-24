@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 // DelimitedParser membaca file CSV dan TSV termasuk:
@@ -143,9 +143,9 @@ func (p *DelimitedParser) Inspect(path string, sampleSize int) (models.Inspectio
 		cc := extractCountry(row, m, geoMap)
 		if cc != "" {
 			res.HasCountryMapping = true
-			if cc == "JP" {
-				res.HasJPRecords = true
-				res.JPRecords++
+			if cc == "ID" {
+				res.HasIDRecords = true
+				res.IDRecords++
 			}
 		}
 		if m.asnIdx >= 0 && m.asnIdx < len(row) && strings.TrimSpace(row[m.asnIdx]) != "" {

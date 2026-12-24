@@ -6,7 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
+
 	"github.com/oschwald/maxminddb-golang"
 )
 
@@ -63,9 +64,9 @@ func (p *MMDBParser) Inspect(path string, sampleSize int) (models.InspectionResu
 		}
 		if cc := extractMMDBCountry(raw); cc != "" {
 			res.HasCountryMapping = true
-			if cc == "JP" {
-				res.HasJPRecords = true
-				res.JPRecords++
+			if cc == "ID" {
+				res.HasIDRecords = true
+				res.IDRecords++
 			}
 		}
 		if asn := extractMMDBASN(raw); asn != "" {

@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/file_detection"
-	"geoip-japan-ipv4/src/ingestion"
-	"geoip-japan-ipv4/src/models"
-	"geoip-japan-ipv4/src/parsers"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/file_detection"
+	"geoip-indonesia-ipv4/src/ingestion"
+	"geoip-indonesia-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/parsers"
 )
 
 // ValidateFile mengevaluasi satu file berdasarkan format aktual, struktur data,
@@ -170,7 +170,7 @@ func ValidateFile(path string, src *models.SourceConfig, vcfg *models.Validation
 			rep.Reasons = append(rep.Reasons, "geolocation candidate lacks country mapping (e.g., missing Locations lookup CSV or unlabelled CIDR list)")
 			return rep, nil
 		}
-		if vcfg.Validation.RequireJPRecordsForPrimary && !insp.HasJPRecords {
+		if vcfg.Validation.RequireIDRecordsForPrimary && !insp.HasIDRecords {
 			rep.Decision = models.DecisionReview
 			rep.QuarantineTarget = vcfg.Paths.QuarantineNeedsReview
 			rep.Reasons = append(rep.Reasons, fmt.Sprintf("no %s records found in initial sample (%d rows); review full dataset", vcfg.TargetCountry, insp.SampledRecords))

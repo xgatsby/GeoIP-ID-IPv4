@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/ingestion"
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/ingestion"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 func TestIntakeImmutableRawCopyAndStagingExtracted(t *testing.T) {

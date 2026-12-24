@@ -1,4 +1,4 @@
-# GeoIP Japan IPv4 — Source Registry
+# GeoIP Indonesia IPv4 — Source Registry
 # Referensi kebijakan: docs/data-sources.md & docx.md (PRD/TDS v1.0)
 #
 # status lisensi (license_status):
@@ -43,7 +43,7 @@ sources:
     provider: DB-IP
     category: geolocation
     role: secondary
-    enabled: false
+    enabled: true
     local_dir: data/raw/geolocation/db-ip
     expected_formats: [mmdb, csv, gzip]
     file_patterns: ["*dbip-country*", "*db-ip*"]
@@ -58,7 +58,7 @@ sources:
     provider: IP2Location
     category: geolocation
     role: secondary
-    enabled: true
+    enabled: false
     local_dir: data/raw/geolocation/ip2location
     expected_formats: [mmdb, csv, zip]
     file_patterns: ["*ip2location*", "*ip-country*"]
@@ -88,7 +88,7 @@ sources:
     provider: IPtoASN
     category: network
     role: supporting
-    enabled: true
+    enabled: false
     local_dir: data/raw/network/iptoasn
     expected_formats: [tsv, gzip]
     file_patterns: ["*ip2asn*", "*iptoasn*"]
@@ -103,7 +103,7 @@ sources:
     provider: NRO
     category: registry
     role: supporting
-    enabled: true
+    enabled: false
     local_dir: data/raw/registry/nro
     expected_formats: [txt, gzip]
     file_patterns: ["*delegated-extended*", "*nro*"]
@@ -118,7 +118,7 @@ sources:
     provider: APNIC
     category: registry
     role: supporting
-    enabled: true
+    enabled: false
     local_dir: data/raw/registry/apnic
     expected_formats: [txt, gzip]
     file_patterns: ["*delegated-apnic*"]

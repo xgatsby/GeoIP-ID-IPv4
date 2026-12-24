@@ -1,6 +1,6 @@
-# GeoIP Japan IPv4
+# GeoIP Indonesia IPv4
 
-Pipeline berbasis Go untuk pengumpulan, deteksi format aktual, validasi sumber, normalisasi CIDR, rekonsiliasi lintas sumber, dan kompilasi rule-set GeoIP khusus **Jepang (IPv4)** untuk **sing-box** (`.json` dan `.srs`).
+Pipeline berbasis Go untuk pengumpulan, deteksi format aktual, validasi sumber, normalisasi CIDR, rekonsiliasi lintas sumber, dan kompilasi rule-set GeoIP khusus **Indonesia (IPv4)** untuk **sing-box** (`.json` dan `.srs`).
 
 Spesifikasi produk dan rancangan teknis lengkap mengacu pada [docx.md](./docx.md) (PRD/TDS v1.0).
 
@@ -12,8 +12,8 @@ Spesifikasi produk dan rancangan teknis lengkap mengacu pada [docx.md](./docx.md
 ## Struktur Proyek
 
 ```text
-GeoIP Japan IPv4/
-├── cmd/geoip-jp/              # Entry point CLI
+GeoIP Indonesia IPv4/
+├── cmd/geoip-id/              # Entry point CLI
 ├── config/
 │   ├── sources.yaml           # Registry sumber, peran, lisensi, freshness
 │   └── validation.yaml        # Kebijakan intake, validasi, rekonsiliasi, rilis
@@ -39,7 +39,7 @@ GeoIP Japan IPv4/
 │   └── compiler/              # Generator sing-box JSON, compile .srs, manifest.json
 ├── tests/                     # Pengujian Go (IPv4, CIDR, duplikasi, konflik, sing-box)
 ├── docs/                      # Dokumentasi arsitektur, sumber, metodologi, changelog
-├── output/sing-box/           # geoip-jp-ipv4.json, .srs, manifest.json
+├── output/sing-box/           # geoip-id-ipv4.json, .srs, manifest.json
 └── logs/                      # Log eksekusi pipeline
 ```
 
@@ -47,19 +47,19 @@ GeoIP Japan IPv4/
 
 ```powershell
 # Cek status sumber, inbox, dan karantina
-go run ./cmd/geoip-jp status
+go run ./cmd/geoip-id status
 
 # 1. Periksa file baru di data/inbox/unclassified/
-go run ./cmd/geoip-jp intake
+go run ./cmd/geoip-id intake
 
 # 2. Validasi seluruh file di data/raw/ dan data/staging/
-go run ./cmd/geoip-jp validate
+go run ./cmd/geoip-id validate
 
 # 3. Jalankan pipeline penuh (validate -> parse -> normalize -> reconcile -> compile)
-go run ./cmd/geoip-jp build --release-version v1.0.0
+go run ./cmd/geoip-id build --release-version v1.0.0
 
 # 4. Kompilasi ulang dari master CSV yang sudah ada
-go run ./cmd/geoip-jp compile --release-version v1.0.0
+go run ./cmd/geoip-id compile --release-version v1.0.0
 
 # Jalankan seluruh pengujian
 go test -v ./tests/...
@@ -68,7 +68,7 @@ go test -v ./tests/...
 ## Prinsip Desain
 
 - **Format-aware ingestion:** mendeteksi format berdasarkan magic bytes/struktur, bukan ekstensi file.
-- **Strict IPv4 Japan scope:** IPv6 dan alamat special-use (RFC 1918, loopback, multicast, dsb.) difilter dari output.
+- **Strict IPv4 Indonesia scope:** IPv6 dan alamat special-use (RFC 1918, loopback, multicast, dsb.) difilter dari output.
 - **Evidence separation:** data alokasi RIR dan ASN diperlakukan sebagai bukti pendukung (`ACCEPT_SUPPORT`), bukan klaim geolokasi utama.
 - **Auditability:** setiap file dihitung SHA-256, setiap keputusan dicatat alasannya, dan setiap prefix master memiliki provenance.
 - **Source agreement != accuracy:** laporan mengukur kesepakatan antarpenyedia, bukan mengklaim akurasi geografis 100%.

@@ -14,15 +14,15 @@ import (
 	"strings"
 	"time"
 
-	"geoip-japan-ipv4/src/compiler"
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/file_detection"
-	"geoip-japan-ipv4/src/ingestion"
-	"geoip-japan-ipv4/src/models"
-	"geoip-japan-ipv4/src/normalization"
-	"geoip-japan-ipv4/src/parsers"
-	"geoip-japan-ipv4/src/reconciliation"
-	"geoip-japan-ipv4/src/validation"
+	"geoip-indonesia-ipv4/src/compiler"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/file_detection"
+	"geoip-indonesia-ipv4/src/ingestion"
+	"geoip-indonesia-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/normalization"
+	"geoip-indonesia-ipv4/src/parsers"
+	"geoip-indonesia-ipv4/src/reconciliation"
+	"geoip-indonesia-ipv4/src/validation"
 )
 
 const (
@@ -67,10 +67,10 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Println(`GeoIP Japan IPv4 — Pipeline CLI (Go)
+	fmt.Println(`GeoIP Indonesia IPv4 — Pipeline CLI (Go)
 
 Usage:
-  geoip-jp <command> [flags]
+  geoip-id <command> [flags]
 
 Commands:
   intake     Scan data/inbox/unclassified, detect actual format, hash SHA-256, stage or quarantine
@@ -95,15 +95,15 @@ func loadConfigs(sourcesPath, validationPath string) (*models.SourcesFile, *mode
 
 func setupLogger(logsDir string) (*log.Logger, func()) {
 	if err := os.MkdirAll(logsDir, 0o755); err != nil {
-		return log.New(os.Stdout, "[geoip-jp] ", log.LstdFlags), func() {}
+		return log.New(os.Stdout, "[geoip-id] ", log.LstdFlags), func() {}
 	}
 	logPath := filepath.Join(logsDir, "pipeline.log")
 	f, err := os.OpenFile(logPath, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 	if err != nil {
-		return log.New(os.Stdout, "[geoip-jp] ", log.LstdFlags), func() {}
+		return log.New(os.Stdout, "[geoip-id] ", log.LstdFlags), func() {}
 	}
 	mw := io.MultiWriter(os.Stdout, f)
-	return log.New(mw, "[geoip-jp] ", log.LstdFlags), func() { _ = f.Close() }
+	return log.New(mw, "[geoip-id] ", log.LstdFlags), func() { _ = f.Close() }
 }
 
 func cmdIntake(args []string) error {
@@ -380,7 +380,7 @@ func cmdStatus(args []string) error {
 		return err
 	}
 
-	fmt.Printf("GeoIP Japan IPv4 — Status\n")
+	fmt.Printf("GeoIP Indonesia IPv4 — Status\n")
 	fmt.Printf("Target country : %s\n", vc.TargetCountry)
 	fmt.Printf("Rule-set name  : %s (sing-box JSON v%d)\n\n", vc.Release.RuleSetName, vc.Release.SingBoxRuleSetVersion)
 

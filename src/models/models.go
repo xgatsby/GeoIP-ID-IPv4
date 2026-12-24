@@ -41,7 +41,7 @@ const (
 	LicenseUnknown    LicenseStatus = "unknown"
 )
 
-// EvidenceStatus mencatat hasil perbandingan lintas sumber untuk sebuah prefix JP.
+// EvidenceStatus mencatat hasil perbandingan lintas sumber untuk sebuah prefix ID.
 type EvidenceStatus string
 
 const (
@@ -108,19 +108,19 @@ type ValidationConfig struct {
 }
 
 type PathsConfig struct {
-	InboxDir                        string `yaml:"inbox_dir" json:"inbox_dir"`
-	QuarantineUnknownFormat         string `yaml:"quarantine_unknown_format" json:"quarantine_unknown_format"`
-	QuarantineInsufficientMetadata  string `yaml:"quarantine_insufficient_metadata" json:"quarantine_insufficient_metadata"`
-	QuarantineNeedsReview           string `yaml:"quarantine_needs_review" json:"quarantine_needs_review"`
-	StagingDir                      string `yaml:"staging_dir" json:"staging_dir"`
-	StagingExtractedDir             string `yaml:"staging_extracted_dir" json:"staging_extracted_dir"`
-	NormalizedDir                   string `yaml:"normalized_dir" json:"normalized_dir"`
-	ReconciledDir                   string `yaml:"reconciled_dir" json:"reconciled_dir"`
-	MasterDir                       string `yaml:"master_dir" json:"master_dir"`
-	ReportsDir                      string `yaml:"reports_dir" json:"reports_dir"`
-	SourceAuditDir                  string `yaml:"source_audit_dir" json:"source_audit_dir"`
-	OutputSingBoxDir                string `yaml:"output_singbox_dir" json:"output_singbox_dir"`
-	LogsDir                         string `yaml:"logs_dir" json:"logs_dir"`
+	InboxDir                       string `yaml:"inbox_dir" json:"inbox_dir"`
+	QuarantineUnknownFormat        string `yaml:"quarantine_unknown_format" json:"quarantine_unknown_format"`
+	QuarantineInsufficientMetadata string `yaml:"quarantine_insufficient_metadata" json:"quarantine_insufficient_metadata"`
+	QuarantineNeedsReview          string `yaml:"quarantine_needs_review" json:"quarantine_needs_review"`
+	StagingDir                     string `yaml:"staging_dir" json:"staging_dir"`
+	StagingExtractedDir            string `yaml:"staging_extracted_dir" json:"staging_extracted_dir"`
+	NormalizedDir                  string `yaml:"normalized_dir" json:"normalized_dir"`
+	ReconciledDir                  string `yaml:"reconciled_dir" json:"reconciled_dir"`
+	MasterDir                      string `yaml:"master_dir" json:"master_dir"`
+	ReportsDir                     string `yaml:"reports_dir" json:"reports_dir"`
+	SourceAuditDir                 string `yaml:"source_audit_dir" json:"source_audit_dir"`
+	OutputSingBoxDir               string `yaml:"output_singbox_dir" json:"output_singbox_dir"`
+	LogsDir                        string `yaml:"logs_dir" json:"logs_dir"`
 }
 
 type IntakeConfig struct {
@@ -136,7 +136,7 @@ type ValidationPolicy struct {
 	SampleSize                 int  `yaml:"sample_size" json:"sample_size"`
 	RequireIPv4ForPrimary      bool `yaml:"require_ipv4_for_primary" json:"require_ipv4_for_primary"`
 	RequireCountryForPrimary   bool `yaml:"require_country_for_primary" json:"require_country_for_primary"`
-	RequireJPRecordsForPrimary bool `yaml:"require_jp_records_for_primary" json:"require_jp_records_for_primary"`
+	RequireIDRecordsForPrimary bool `yaml:"require_id_records_for_primary" json:"require_id_records_for_primary"`
 	QuarantineUnknownLicense   bool `yaml:"quarantine_unknown_license" json:"quarantine_unknown_license"`
 	RejectNonIPv4OnlySources   bool `yaml:"reject_non_ipv4_only_sources" json:"reject_non_ipv4_only_sources"`
 	AllowRestrictedLicense     bool `yaml:"allow_restricted_license" json:"allow_restricted_license"`
@@ -198,11 +198,11 @@ type InspectionResult struct {
 	HasCountryMapping bool       `json:"has_country_mapping"`
 	HasASN            bool       `json:"has_asn"`
 	HasDomain         bool       `json:"has_domain"`
-	HasJPRecords      bool       `json:"has_jp_records"`
+	HasIDRecords      bool       `json:"has_id_records"`
 	SampledRecords    int        `json:"sampled_records"`
 	IPv4Records       int        `json:"ipv4_records"`
 	IPv6Records       int        `json:"ipv6_records"`
-	JPRecords         int        `json:"jp_records"`
+	IDRecords         int        `json:"id_records"`
 	InvalidRecords    int        `json:"invalid_records"`
 	DetectedColumns   []string   `json:"detected_columns,omitempty"`
 	DatasetBuildDate  string     `json:"dataset_build_date,omitempty"`
@@ -231,17 +231,17 @@ type ValidationReport struct {
 
 // RawRecord adalah representasi netral hasil parsing sebelum normalisasi CIDR.
 type RawRecord struct {
-	SourceID     string
-	SourceRole   SourceRole
-	Category     SourceCategory
-	Prefix       string // CIDR jika sudah berbentuk CIDR
-	StartIP      string // IP awal (dotted atau integer decimal) bila berbentuk range
-	EndIP        string // IP akhir (dotted atau integer decimal) bila berbentuk range
-	IPCount      uint64 // Jumlah alamat (misalnya format delegated RIR)
-	CountryCode  string
-	ASN          string
-	SourceFile   string
-	DatasetDate  string
+	SourceID    string
+	SourceRole  SourceRole
+	Category    SourceCategory
+	Prefix      string // CIDR jika sudah berbentuk CIDR
+	StartIP     string // IP awal (dotted atau integer decimal) bila berbentuk range
+	EndIP       string // IP akhir (dotted atau integer decimal) bila berbentuk range
+	IPCount     uint64 // Jumlah alamat (misalnya format delegated RIR)
+	CountryCode string
+	ASN         string
+	SourceFile  string
+	DatasetDate string
 }
 
 // NormalizedRecord adalah satu record IPv4 CIDR yang sudah tervalidasi dan kanonik.

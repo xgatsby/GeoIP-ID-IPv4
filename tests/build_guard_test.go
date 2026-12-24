@@ -3,8 +3,8 @@ package tests
 import (
 	"testing"
 
-	"geoip-japan-ipv4/src/models"
-	"geoip-japan-ipv4/src/reconciliation"
+	"geoip-indonesia-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/reconciliation"
 )
 
 func TestValidatePrimaryAvailabilityGuards(t *testing.T) {

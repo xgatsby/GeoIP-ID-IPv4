@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/models"
-	"geoip-japan-ipv4/src/reconciliation"
-	"geoip-japan-ipv4/src/validation"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/reconciliation"
+	"geoip-indonesia-ipv4/src/validation"
 )
 
 func TestReconciliationCorroboratedSingleSourceAndConflict(t *testing.T) {

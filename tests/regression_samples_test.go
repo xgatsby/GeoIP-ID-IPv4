@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
 	"gopkg.in/yaml.v3"
 )
 

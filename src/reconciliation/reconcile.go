@@ -11,7 +11,8 @@ import (
 	"sort"
 	"time"
 
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/models"
+
 	"go4.org/netipx"
 )
 
@@ -23,7 +24,7 @@ type Result struct {
 }
 
 // ValidatePrimaryAvailability memastikan build multi-sumber memiliki minimal satu sumber
-// primary aktif dengan record IPv4 dan target negara (JP) yang valid — mencegah master kosong diam-diam.
+// primary aktif dengan record IPv4 dan target negara (ID) yang valid — mencegah master kosong diam-diam.
 func ValidatePrimaryAvailability(sources []models.SourceConfig, records []models.NormalizedRecord, targetCountry string) error {
 	var primaryIDs []string
 	for _, s := range sources {
@@ -65,17 +66,17 @@ func Reconcile(
 ) (Result, error) {
 	targetCC := vcfg.TargetCountry
 	if targetCC == "" {
-		targetCC = "JP"
+		targetCC = "ID"
 	}
 	nowDate := time.Now().UTC().Format("2006-01-02")
 
-	var primaryJP []models.NormalizedRecord
-	var secondaryJPBuilder netipx.IPSetBuilder
-	var secondaryNonJPBuilder netipx.IPSetBuilder
+	var primaryID []models.NormalizedRecord
+	var secondaryIDBuilder netipx.IPSetBuilder
+	var secondaryNonIDBuilder netipx.IPSetBuilder
 	secondarySourceNames := make(map[string]struct{})
 
-	var secondaryNonJPList []metaEntry
-	var secondaryJPList []metaEntry
+	var secondaryNonIDList []metaEntry
+	var secondaryIDList []metaEntry
 	var allocList []metaEntry
 	var asnList []metaEntry
 
@@ -89,16 +90,16 @@ func Reconcile(
 		switch {
 		case r.Category == models.CategoryGeolocation && r.SourceRole == models.RolePrimary:
 			if r.CountryCode == targetCC {
-				primaryJP = append(primaryJP, r)
+				primaryID = append(primaryID, r)
 			}
 		case r.Category == models.CategoryGeolocation && r.SourceRole == models.RoleSecondary:
 			secondarySourceNames[r.SourceID] = struct{}{}
 			if r.CountryCode == targetCC {
-				secondaryJPBuilder.AddPrefix(p)
-				secondaryJPList = append(secondaryJPList, metaEntry{prefix: p, value: r.CountryCode, source: r.SourceID})
+				secondaryIDBuilder.AddPrefix(p)
+				secondaryIDList = append(secondaryIDList, metaEntry{prefix: p, value: r.CountryCode, source: r.SourceID})
 			} else if r.CountryCode != "" {
-				secondaryNonJPBuilder.AddPrefix(p)
-				secondaryNonJPList = append(secondaryNonJPList, metaEntry{prefix: p, value: r.CountryCode, source: r.SourceID})
+				secondaryNonIDBuilder.AddPrefix(p)
+				secondaryNonIDList = append(secondaryNonIDList, metaEntry{prefix: p, value: r.CountryCode, source: r.SourceID})
 			}
 		case r.Category == models.CategoryRegistry:
 			if r.CountryCode != "" {
@@ -111,21 +112,21 @@ func Reconcile(
 		}
 	}
 
-	secJPSet, err := secondaryJPBuilder.IPSet()
+	secIDSet, err := secondaryIDBuilder.IPSet()
 	if err != nil {
-		return Result{}, fmt.Errorf("build secondary JP IPSet: %w", err)
+		return Result{}, fmt.Errorf("build secondary ID IPSet: %w", err)
 	}
-	secNonJPSet, err := secondaryNonJPBuilder.IPSet()
+	secNonIDSet, err := secondaryNonIDBuilder.IPSet()
 	if err != nil {
-		return Result{}, fmt.Errorf("build secondary non-JP IPSet: %w", err)
+		return Result{}, fmt.Errorf("build secondary non-ID IPSet: %w", err)
 	}
 
-	// Gabungkan seluruh prefix primary JP menjadi IPSet kanonik dan catat sumber primer per prefix.
+	// Gabungkan seluruh prefix primary ID menjadi IPSet kanonik dan catat sumber primer per prefix.
 	var primaryBuilder netipx.IPSetBuilder
 	primarySourceName := "unknown"
 	primaryVersion := nowDate
-	primaryLookup := make([]metaEntry, 0, len(primaryJP))
-	for _, r := range primaryJP {
+	primaryLookup := make([]metaEntry, 0, len(primaryID))
+	for _, r := range primaryID {
 		p := netip.MustParsePrefix(r.Prefix).Masked()
 		primaryBuilder.AddPrefix(p)
 		primaryLookup = append(primaryLookup, metaEntry{prefix: p, value: r.SourceID, source: r.DatasetDate})
@@ -138,18 +139,18 @@ func Reconcile(
 	}
 	primarySet, err := primaryBuilder.IPSet()
 	if err != nil {
-		return Result{}, fmt.Errorf("build primary JP IPSet: %w", err)
+		return Result{}, fmt.Errorf("build primary ID IPSet: %w", err)
 	}
 
 	// Pisahkan secara eksak menggunakan operasi himpunan IPSet (tidak ada overlap tersembunyi).
-	conflictSet := intersectIPSet(primarySet, secNonJPSet)
+	conflictSet := intersectIPSet(primarySet, secNonIDSet)
 	nonConflictPrimary := subtractIPSet(primarySet, conflictSet)
-	corroboratedSet := intersectIPSet(nonConflictPrimary, secJPSet)
+	corroboratedSet := intersectIPSet(nonConflictPrimary, secIDSet)
 	singleSourceSet := subtractIPSet(nonConflictPrimary, corroboratedSet)
 
 	primaryIdx := newMetaIndex(primaryLookup)
-	secJPIdx := newMetaIndex(secondaryJPList)
-	secNonJPIdx := newMetaIndex(secondaryNonJPList)
+	secIDIdx := newMetaIndex(secondaryIDList)
+	secNonIDIdx := newMetaIndex(secondaryNonIDList)
 	allocIdx := newMetaIndex(allocList)
 	asnIdx := newMetaIndex(asnList)
 
@@ -173,12 +174,12 @@ func Reconcile(
 			pSrc, pVer := findPrimary(p)
 			secSrc := ""
 			if status == models.EvidenceCorroborated {
-				if e, ok := secJPIdx.findOverlap(p); ok {
+				if e, ok := secIDIdx.findOverlap(p); ok {
 					secSrc = e.source
 				}
 			} else if status == models.EvidenceConflict {
 				var otherCC, otherSrc string
-				if e, ok := secNonJPIdx.findOverlap(p); ok {
+				if e, ok := secNonIDIdx.findOverlap(p); ok {
 					otherCC = e.value
 					otherSrc = e.source
 				}

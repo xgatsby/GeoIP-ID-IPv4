@@ -12,9 +12,9 @@ import (
 	"sort"
 	"time"
 
-	"geoip-japan-ipv4/src/config"
-	"geoip-japan-ipv4/src/file_detection"
-	"geoip-japan-ipv4/src/models"
+	"geoip-indonesia-ipv4/src/config"
+	"geoip-indonesia-ipv4/src/file_detection"
+	"geoip-indonesia-ipv4/src/models"
 )
 
 // ComputeSHA256 menghitung hash SHA-256 hex lowercase dari sebuah file.
