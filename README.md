@@ -141,3 +141,26 @@ GeoIP Indonesia IPv4 now includes IP ranges from cloud providers with Jakarta re
 ✅ API services di cloud provider Jakarta ter-route optimal  
 ✅ Latency berkurang untuk aplikasi berbasis cloud  
 
+
+
+## ⚠️ Important Fix v1.1.1
+
+### Critical Updates:
+1. **Added Zenlayer MLBB Indonesia** - 82.38.107.0/23 (verified from actual game traffic, node 82.38.108.249)
+2. **Fixed geosite domain syntax** - Removed asterisk * from domain patterns (sing-box doesn't use *.domain.com, only domain.com)
+3. **Azure Indonesia Central IPs** - Added Microsoft Azure indonesiacentral region
+4. **Recompiled geosite-indonesia.srs** - Now properly compiled with correct syntax
+
+### Domain Syntax (CORRECT):
+- ✅ p-southeast-3.amazonaws.com (AWS Jakarta)
+- ✅ sia-southeast2.run.app (GCP Jakarta)
+- ✅ p-southeast-5.aliyuncs.com (Alibaba Jakarta)
+- ✅ indonesiacentral.cloudapp.azure.com (Azure Indonesia)
+- ❌ NOT *.ap-southeast-3.amazonaws.com (this is wrong!)
+
+### Verified IPs:
+- AWS Jakarta: 115 prefixes
+- Google Cloud Jakarta: 17 prefixes
+- Azure Indonesia: Added
+- **Zenlayer MLBB**: 82.38.107.0/23 ✅
+
