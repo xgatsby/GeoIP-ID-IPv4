@@ -202,3 +202,18 @@ sources:
     license_status: unknown
     freshness_max_days: 30
     notes: "Atribut analisis anycast; bukan alasan otomatis untuk menghapus prefix."
+
+  - id: manual-addition
+    name: Manual Indonesia IPv4 Additions
+    provider: Internal
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/manual
+    expected_formats: [csv]
+    file_patterns: ["*manual*", "*indonesia*"]
+    url: ""
+    license: "Internal/Manual"
+    license_status: verified
+    freshness_max_days: 365
+    notes: "Manually verified Indonesia IPs from actual traffic logs (Zenlayer MLBB, etc.)"
