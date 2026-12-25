@@ -88,3 +88,27 @@ go test -v ./tests/...
 - **Evidence separation:** data alokasi RIR dan ASN diperlakukan sebagai bukti pendukung (`ACCEPT_SUPPORT`), bukan klaim geolokasi utama.
 - **Auditability:** setiap file dihitung SHA-256, setiap keputusan dicatat alasannya, dan setiap prefix master memiliki provenance.
 - **Source agreement != accuracy:** laporan mengukur kesepakatan antarpenyedia, bukan mengklaim akurasi geografis 100%.
+
+
+## 🌩️ Cloud Provider Coverage
+
+GeoIP Indonesia IPv4 sekarang mencakup IP dari cloud provider Jakarta:
+
+### Included Cloud Providers:
+- **AWS Jakarta** (ap-southeast-3) - 0 prefixes
+- **Google Cloud Jakarta** (asia-southeast2) - 0 prefixes
+- **Microsoft Azure Indonesia** (indonesiacentral) - 0 prefixes
+
+Total cloud prefixes: 0
+
+### Why This Matters:
+- Modern games (MLBB, PUBG, etc.) run on AWS/GCP Jakarta
+- API gateways use cloud infrastructure
+- Faster routing for cloud-hosted Indonesian services
+
+### Domain Coverage (geosite-indonesia.srs):
+- AWS: *.ap-southeast-3.amazonaws.com
+- GCP: *.asia-southeast2.run.app, *.asia-southeast2.cloud.goog
+- Alibaba: *.ap-southeast-5.aliyuncs.com
+- Azure: *.indonesiacentral.cloudapp.azure.com
+
