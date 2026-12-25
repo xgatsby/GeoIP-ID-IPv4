@@ -112,3 +112,32 @@ Total cloud prefixes: 0
 - Alibaba: *.ap-southeast-5.aliyuncs.com
 - Azure: *.indonesiacentral.cloudapp.azure.com
 
+
+
+## 🌩️ Cloud Provider Coverage
+
+GeoIP Indonesia IPv4 now includes IP ranges from cloud providers with Jakarta regions:
+
+### Included Cloud Providers:
+- **AWS Jakarta** (ap-southeast-3) - 0 prefixes
+- **Google Cloud Jakarta** (asia-southeast2) - 0 prefixes
+
+**Total cloud prefixes:** 0
+
+### Why This Matters:
+- 🎮 Modern games (MLBB, PUBG, Free Fire) run on AWS/GCP Jakarta
+- 🚀 API gateways use cloud infrastructure
+- ⚡ Faster routing for cloud-hosted Indonesian services
+- 🎯 More accurate than standard GeoIP databases for cloud IPs
+
+### Domain Coverage (geosite-indonesia.srs):
+- **AWS**: `*.ap-southeast-3.amazonaws.com`
+- **GCP**: `*.asia-southeast2.run.app`, `*.asia-southeast2.cloud.goog`
+- **Alibaba**: `*.ap-southeast-5.aliyuncs.com`
+- **Azure**: `*.indonesiacentral.cloudapp.azure.com`
+
+### Impact:
+✅ Server game Jakarta tidak akan di-route ke luar negeri lagi  
+✅ API services di cloud provider Jakarta ter-route optimal  
+✅ Latency berkurang untuk aplikasi berbasis cloud  
+
