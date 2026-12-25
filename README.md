@@ -51,11 +51,27 @@ GeoIP Indonesia IPv4/
 https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geoip-id-ipv4.srs
 ```
 
+**Coverage:** 11,043 IPv4 prefixes (19.8M+ addresses)
+- 10,155 corroborated (verified by multiple sources)
+- 1,682 conflict (includes manually verified IPs from traffic logs)
+- 206 merged from adjacent/overlapping ranges
+
+**Includes:**
+- ✅ AWS Jakarta (ap-southeast-3): 115 prefixes
+- ✅ GCP Jakarta (asia-southeast2): 17 prefixes
+- ✅ Azure Indonesia Central
+- ✅ Zenlayer MLBB Indonesia node: 82.38.108.0/23 (verified from actual game traffic)
+
 ### GeoSite Indonesia (Domains)
 **URL Raw GitHub untuk domain-based routing:**
 ```
 https://raw.githubusercontent.com/xgatsby/GeoIP-ID-IPv4/main/output/sing-box/geosite-indonesia.srs
 ```
+
+**Coverage:** Cloud provider domains for Jakarta regions
+- AWS ap-southeast-3 endpoints
+- GCP asia-southeast2 endpoints
+- Azure indonesiacentral endpoints
 
 Lihat [USAGE.md](./USAGE.md) untuk contoh konfigurasi lengkap sing-box.
 
