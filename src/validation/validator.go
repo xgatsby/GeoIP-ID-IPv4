@@ -71,12 +71,26 @@ func ValidateFile(path string, src *models.SourceConfig, vcfg *models.Validation
 		return rep, nil
 	}
 
-	parser, err := parsers.ForFormat(det.ActualFormat)
-	if err != nil {
-		rep.Decision = models.DecisionReview
-		rep.QuarantineTarget = vcfg.Paths.QuarantineUnknownFormat
-		rep.Reasons = append(rep.Reasons, err.Error())
-		return rep, nil
+	// Check if this is a cloud provider source
+	var parser parsers.Parser
+	if src != nil && src.CloudProvider != "" {
+		// Use cloud provider parser
+		parser, err = parsers.ForCloudProvider(src.CloudProvider, src.CloudRegion)
+		if err != nil {
+			rep.Decision = models.DecisionReview
+			rep.QuarantineTarget = vcfg.Paths.QuarantineUnknownFormat
+			rep.Reasons = append(rep.Reasons, fmt.Sprintf("cloud provider parser error: %v", err))
+			return rep, nil
+		}
+	} else {
+		// Use format-based parser
+		parser, err = parsers.ForFormat(det.ActualFormat)
+		if err != nil {
+			rep.Decision = models.DecisionReview
+			rep.QuarantineTarget = vcfg.Paths.QuarantineUnknownFormat
+			rep.Reasons = append(rep.Reasons, err.Error())
+			return rep, nil
+		}
 	}
 
 	insp, err := parser.Inspect(path, vcfg.Validation.SampleSize)

@@ -58,7 +58,7 @@ sources:
     provider: IP2Location
     category: geolocation
     role: secondary
-    enabled: false
+    enabled: true
     local_dir: data/raw/geolocation/ip2location
     expected_formats: [mmdb, csv, zip]
     file_patterns: ["*ip2location*", "*ip-country*"]
@@ -97,6 +97,36 @@ sources:
     license_status: verified
     freshness_max_days: 30
     notes: "Hanya untuk enrichment origin_asn; tidak boleh digunakan sebagai klaim lokasi JP."
+
+  - id: ipverse-rir-id
+    name: IPverse RIR IP Indonesia (APNIC Aggregated)
+    provider: IPverse
+    category: registry
+    role: supporting
+    enabled: true
+    local_dir: data/raw/registry/ipverse
+    expected_formats: [txt, json]
+    file_patterns: ["*ipverse*", "*IPverseRIR*"]
+    url: "https://raw.githubusercontent.com/ipverse/rir-ip/master/country/id/ipv4-aggregated.txt"
+    license: "Public Domain (APNIC RIR data)"
+    license_status: verified
+    freshness_max_days: 7
+    notes: "APNIC RIR allocations for Indonesia, registry evidence only (not geolocation claim)"
+
+  - id: ipscope-lite
+    name: ipscope Lite MMDB
+    provider: ipscope
+    category: geolocation
+    role: secondary
+    enabled: true
+    local_dir: data/raw/geolocation/ipscope
+    expected_formats: [mmdb]
+    file_patterns: ["*ipscope*"]
+    url: "https://api.ipscope.io/v1/lite/ipscope-lite.mmdb"
+    license: "CC BY 4.0"
+    license_status: verified
+    freshness_max_days: 30
+    notes: "Free alternative to MaxMind, monthly updates, secondary geolocation source"
 
   - id: nro-delegated
     name: NRO Extended Allocation and Assignment Stats
@@ -217,3 +247,103 @@ sources:
     license_status: verified
     freshness_max_days: 365
     notes: "Manually verified Indonesia IPs from actual traffic logs (Zenlayer MLBB, etc.)"
+
+  # === CLOUD PROVIDERS INDONESIA ===
+  
+  - id: aws-jakarta
+    name: AWS Jakarta Region (ap-southeast-3)
+    provider: Amazon Web Services
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/raw/cloud/aws
+    expected_formats: [json]
+    file_patterns: ["*ip-ranges*.json"]
+    url: "https://ip-ranges.amazonaws.com/ip-ranges.json"
+    license: "AWS Customer Agreement"
+    license_status: verified
+    freshness_max_days: 7
+    cloud_provider: aws
+    cloud_region: ap-southeast-3
+    notes: "AWS Jakarta region IPs, authoritative source for ap-southeast-3"
+
+  - id: gcp-jakarta
+    name: Google Cloud Jakarta Region (asia-southeast2)
+    provider: Google Cloud Platform
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/raw/cloud/gcp
+    expected_formats: [json]
+    file_patterns: ["*cloud*.json", "*gcp*.json"]
+    url: "https://www.gstatic.com/ipranges/cloud.json"
+    license: "Google Cloud Terms of Service"
+    license_status: verified
+    freshness_max_days: 7
+    cloud_provider: gcp
+    cloud_region: asia-southeast2
+    notes: "GCP Jakarta region IPs, authoritative source for asia-southeast2"
+
+  - id: oracle-batam
+    name: Oracle Cloud Batam Region (ap-batam-1)
+    provider: Oracle Cloud Infrastructure
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/raw/cloud/oracle
+    expected_formats: [json]
+    file_patterns: ["*public_ip_ranges*.json", "*oracle*.json"]
+    url: "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
+    license: "Oracle Cloud Infrastructure Terms"
+    license_status: verified
+    freshness_max_days: 7
+    cloud_provider: oracle
+    cloud_region: ap-batam-1
+    notes: "Oracle Cloud Batam (Indonesia North) region IPs"
+
+  - id: azure-jakarta
+    name: Microsoft Azure Indonesia Central
+    provider: Microsoft Azure
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/raw/cloud/azure
+    expected_formats: [json]
+    file_patterns: ["*ServiceTags*.json", "*azure*.json"]
+    url: "https://www.microsoft.com/en-us/download/details.aspx?id=56519"
+    license: "Microsoft Azure Terms"
+    license_status: verified
+    freshness_max_days: 7
+    cloud_provider: azure
+    cloud_region: indonesiacentral
+    notes: "Azure Indonesia Central region IPs, filter from ServiceTags_Public_*.json"
+
+  - id: huawei-jakarta
+    name: Huawei Cloud Jakarta Region (ap-southeast-4)
+    provider: Huawei Cloud
+    category: geolocation
+    role: primary
+    enabled: false
+    local_dir: data/raw/cloud/huawei
+    expected_formats: [csv]
+    file_patterns: ["*geofeed*.csv", "*huawei*.csv"]
+    url: "https://res-static.hc-cdn.cn/cloudbu-site/china/zh-cn/IP-location/google-geo-feed.csv"
+    license: "RFC 8805 Geofeed"
+    license_status: verified
+    freshness_max_days: 30
+    notes: "RFC 8805 Geofeed format, filter country=ID (requires geofeed parser)"
+
+  - id: zenlayer-indonesia
+    name: Zenlayer Edge Cloud Indonesia
+    provider: Zenlayer
+    category: geolocation
+    role: primary
+    enabled: false
+    local_dir: data/raw/cloud/zenlayer
+    expected_formats: [csv]
+    file_patterns: ["*geofeed*.csv", "*zenlayer*.csv"]
+    url: "https://geofeed.zenlayer.net/geofeed.csv"
+    license: "RFC 8805 Geofeed"
+    license_status: verified
+    freshness_max_days: 30
+    notes: "RFC 8805 Geofeed format, includes 82.38.107.0/23 MLBB Indonesia node (requires geofeed parser)"

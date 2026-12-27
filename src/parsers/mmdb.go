@@ -124,15 +124,20 @@ func (p *MMDBParser) Parse(path string, src models.SourceConfig) ([]models.RawRe
 //   - MaxMind GeoLite2/GeoIP2: country.iso_code (TIDAK fallback ke registered_country)
 //   - DB-IP Country Lite: country.iso_code
 //   - IPinfo Country / Free: country (string) atau country_code (string)
+//   - ipscope: geo.country_code (nested object)
 func extractMMDBCountry(m map[string]any) string {
 	if len(m) == 0 {
 		return ""
 	}
+
+	// 1. Top-level country_code (IPinfo, some custom DBs)
 	if s, ok := m["country_code"].(string); ok {
 		if cc := normalizeCountry(s); isCountryCode(cc) {
 			return cc
 		}
 	}
+
+	// 2. country field - dapat berupa string atau map
 	if c, ok := m["country"]; ok {
 		switch t := c.(type) {
 		case string:
@@ -147,6 +152,16 @@ func extractMMDBCountry(m map[string]any) string {
 			}
 		}
 	}
+
+	// 3. ipscope schema: geo.country_code (nested)
+	if geo, ok := m["geo"].(map[string]any); ok {
+		if cc, ok := geo["country_code"].(string); ok {
+			if normalized := normalizeCountry(cc); isCountryCode(normalized) {
+				return normalized
+			}
+		}
+	}
+
 	return ""
 }
 

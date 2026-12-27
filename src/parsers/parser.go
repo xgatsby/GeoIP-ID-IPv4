@@ -34,6 +34,16 @@ func ForFormat(format models.FileFormat) (Parser, error) {
 	}
 }
 
+// ForCloudProvider mengembalikan parser khusus untuk cloud provider
+func ForCloudProvider(provider, region string) (Parser, error) {
+	switch provider {
+	case "aws", "gcp", "oracle", "azure":
+		return &CloudProviderParser{Provider: provider, Region: region}, nil
+	default:
+		return nil, fmt.Errorf("unsupported cloud provider: %q", provider)
+	}
+}
+
 func isCountryCode(s string) bool {
 	s = strings.TrimSpace(strings.ToUpper(s))
 	if len(s) != 2 {

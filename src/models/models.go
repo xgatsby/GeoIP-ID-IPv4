@@ -93,6 +93,8 @@ type SourceConfig struct {
 	License          string         `yaml:"license" json:"license"`
 	LicenseStatus    LicenseStatus  `yaml:"license_status" json:"license_status"`
 	FreshnessMaxDays int            `yaml:"freshness_max_days" json:"freshness_max_days"`
+	CloudProvider    string         `yaml:"cloud_provider" json:"cloud_provider"` // For cloud providers: "aws", "gcp", "oracle", "azure"
+	CloudRegion      string         `yaml:"cloud_region" json:"cloud_region"`     // Region filter: "ap-southeast-3", "asia-southeast2", etc.
 	Notes            string         `yaml:"notes" json:"notes"`
 }
 

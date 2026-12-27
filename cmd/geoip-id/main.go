@@ -259,15 +259,26 @@ func cmdBuild(args []string) error {
 				continue
 			}
 
-			parser, err := parsers.ForFormat(rep.Detection.ActualFormat)
-			if err != nil {
-				logger.Printf("  [SKIP:NO_PARSER] %s: %v", path, err)
-				continue
+			// Gunakan parser khusus cloud provider jika source adalah cloud provider
+			var parser parsers.Parser
+			if src.CloudProvider != "" && src.CloudRegion != "" {
+				logger.Printf("  [DEBUG] Using cloud provider parser: provider=%s region=%s", src.CloudProvider, src.CloudRegion)
+				parser, err = parsers.ForCloudProvider(src.CloudProvider, src.CloudRegion)
+				if err != nil {
+					logger.Printf("  [SKIP:NO_CLOUD_PARSER] %s: %v", path, err)
+					continue
+				}
+			} else {
+				parser, err = parsers.ForFormat(rep.Detection.ActualFormat)
+				if err != nil {
+					logger.Printf("  [SKIP:NO_PARSER] %s: %v", path, err)
+					continue
+				}
 			}
 
-			raw, err := parser.Parse(path, src)
-			if err != nil {
-				logger.Printf("  [ERROR] parse %s: %v", path, err)
+			raw, parseErr := parser.Parse(path, src)
+			if parseErr != nil {
+				logger.Printf("  [ERROR] parse %s: %v", path, parseErr)
 				continue
 			}
 			if len(raw) == 0 {
@@ -277,8 +288,8 @@ func cmdBuild(args []string) error {
 
 			norm, stats := normalization.NormalizeRecords(raw, vc.Reconciliation)
 			totalDuplicates += stats.DuplicatesRemoved
-			if _, err := normalization.WriteNormalizedCSV(vc.Paths.NormalizedDir, src.ID, norm); err != nil {
-				return err
+			if _, writeErr := normalization.WriteNormalizedCSV(vc.Paths.NormalizedDir, src.ID, norm); writeErr != nil {
+				return writeErr
 			}
 
 			allNormalized = append(allNormalized, norm...)
