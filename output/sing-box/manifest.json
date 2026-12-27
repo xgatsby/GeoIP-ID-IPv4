@@ -1,0 +1,40 @@
+{
+  "name": "geoip-id-ipv4",
+  "version": "v1.3.2",
+  "generated_at": "2026-12-27T11:58:51.7817063Z",
+  "target_country": "ID",
+  "ip_version": "ipv4",
+  "prefix_count": 11044,
+  "total_ipv4_addresses": 20175547,
+  "json_file": "geoip-id-ipv4.json",
+  "json_sha256": "bf3c57f58ca7858ad55db3b5e39c253bceb009a682d788c69929d38d7b802968",
+  "srs_file": "geoip-id-ipv4.srs",
+  "srs_sha256": "b425e0e4b90b9ff7033d493bafab545a689f11ca3c0db936f5ee4ae2f61f8b6b",
+  "srs_compile_status": "compiled",
+  "srs_compile_message": "compiled with official sing-box CLI",
+  "sing_box_version": "sing-box version 1.14.9",
+  "ruleset_version": 1,
+  "source_checksums": {
+    "aws-jakarta:ip-ranges.json": "6b34a4f2039687cbcf5b3f910311b96436193e98af42e18423697f43ff1512b9",
+    "aws-jakarta:ip-ranges2.json": "6b34a4f2039687cbcf5b3f910311b96436193e98af42e18423697f43ff1512b9",
+    "azure-jakarta:ServiceTags_Public_20261221.json": "110f27c7a1dc696786a7c86a74a3019992583227fcfcfe007afec11fdcd3b66c",
+    "db-ip-lite-country:dbip-country-lite-2026-12.mmdb": "83d74f5ddede7aa8a842e4025318f5428e06db969593a9210b92c80b17c09c1d",
+    "db-ip-lite-country:ip-to-country-20261223.csv": "eec2d92ff064541c7bb095f0fef38a2e95cb20c61e08474867c2667b84bdc7fa",
+    "gcp-jakarta:Google Cloud (asia-northeast1, asia-northeast2).json": "0bb2509e6f2487a087e95f270e2b6667264103bcdc379a4ce35f6123d76b1115",
+    "gcp-jakarta:cloud.json": "c5ba5d52d6de638b5e68e7a2cff5798f0a11e27c70a98d6cd53037dc662a47a3",
+    "ip2location-lite-db1:IP2LOCATION-LITE-DB1.MMDB": "3146ab4ef210941b037abbffb225af1a0e7f46df2e322ba3cc17e5635dd35354",
+    "ipinfo-country:ipinfo_lite.mmdb": "0b3332e2f4be006ba09cda1bf4b61b89b3cbde794a003840a8709fa872cf0756",
+    "ipscope-lite:ipscope-lite.mmdb": "46abafcf147960e80a883ca2f779596c4532b04d50ec13b20565f5a57e5a9b8f",
+    "ipverse-rir-id:IPverseRIR.json": "91aa74c14f8205369f432c6d6d5d03a82472d68e948a1e991c710ac2a3c550d5",
+    "manual-addition:gcp-jakarta.csv": "e8b0a4231931ba3753c9ce5cf5a2a2cfcb69c83561b44726517565ca46227207",
+    "manual-addition:indonesia-manual-additions.csv": "c724a0074fee7099b3ecf124bfc655fd7ad7faf3c0003fd497dbd9d6bbc5e9d2",
+    "oracle-batam:Oracle (ap-tokyo-1, ap-osaka-1).json": "1b9d912903b9f8bbc54aac5d8fbebef74cb34e5008f89aa8fd60d63a753f1ec8",
+    "oracle-batam:public_ip_ranges.json": "c7eb797cb104f5e84de43a19243bd96b2942ef8f7f26cc34d3311db9564af4be"
+  },
+  "policy_summary": {
+    "exclude_special_use_ipv4": true,
+    "include_conflict": true,
+    "include_corroborated": true,
+    "include_single_source": true
+  }
+}
