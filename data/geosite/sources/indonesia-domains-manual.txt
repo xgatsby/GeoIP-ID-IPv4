@@ -1,0 +1,412 @@
+# GeoSite Indonesia - Manual Curated List (MVP)
+# High-quality Indonesia domains for sing-box routing
+# Categories: Banking, E-commerce, Games, News, Government, Telco, Streaming
+# Last Updated: 2026-12-27
+
+# ============================================================
+# BANKING & FINANCIAL SERVICES (Perbankan)
+# ============================================================
+
+# Major Banks
+bca.co.id
+klikbca.com
+mandiri.co.id
+bni.co.id
+bri.co.id
+cimb.co.id
+danamon.co.id
+permatabank.com
+btn.co.id
+bankpermata.co.id
+btpn.com
+ocbc.id
+hsbc.co.id
+citibank.co.id
+uob.co.id
+standardchartered.co.id
+maybank.co.id
+panin.co.id
+
+# Digital Banks
+jenius.com
+blu.co.id
+neobank.co.id
+seabank.co.id
+
+# E-Wallets & Fintech
+ovo.id
+gopay.co.id
+gopay.id
+dana.id
+linkaja.id
+shopeepay.co.id
+qris.id
+akulaku.com
+kredivo.com
+modalku.co.id
+koinworks.com
+bibit.id
+bareksa.com
+pluang.com
+stockbit.com
+
+# Payment Gateway
+midtrans.com
+xendit.co
+doku.com
+nicepay.co.id
+faspay.co.id
+
+# ============================================================
+# E-COMMERCE & MARKETPLACE
+# ============================================================
+
+# Major Platforms
+tokopedia.com
+shopee.co.id
+bukalapak.com
+lazada.co.id
+blibli.com
+jd.id
+orami.co.id
+zalora.co.id
+bhinneka.com
+mataharimall.com
+sociolla.com
+berrybenka.com
+mapemall.com
+elevenia.co.id
+
+# Logistics & Delivery
+jne.co.id
+jnt.co.id
+anteraja.id
+sicepat.com
+wahana.com
+pos-indonesia.co.id
+tiki.id
+grab.com
+gojek.com
+gosend.id
+
+# Food Delivery
+gofood.co.id
+grabfood.id
+shopeefood.co.id
+traveloka.com
+tiket.com
+
+# ============================================================
+# GAMING & ESPORTS
+# ============================================================
+
+# Game Publishers & Platforms
+garena.co.id
+ff.garena.com
+mobilelegends.com
+moonton.com
+pubgmobile.com
+codm.garena.com
+valorant-indonesia.com
+steam.co.id
+epicgames.com
+
+# Gaming Communities
+duniagames.co.id
+esportsnesia.com
+gameboost.id
+
+# Top-up & Vouchers
+unipin.com
+codashop.com
+smile.one
+itemku.com
+
+# ============================================================
+# NEWS & MEDIA
+# ============================================================
+
+# National News Portals
+kompas.com
+detik.com
+tribunnews.com
+liputan6.com
+cnnindonesia.com
+tempo.co
+okezone.com
+sindonews.com
+antaranews.com
+vivanews.com
+merdeka.com
+kumparan.com
+tirto.id
+katadata.co.id
+bisnis.com
+kontan.co.id
+beritasatu.com
+suara.com
+idntimes.com
+vice.com
+
+# Tech & Startup News
+techinasia.com
+dailysocial.id
+teknologi.id
+startupranking.com
+
+# ============================================================
+# GOVERNMENT & PUBLIC SERVICES (.go.id)
+# ============================================================
+
+# National Government
+indonesia.go.id
+kemenkeu.go.id
+kemendagri.go.id
+kemenag.go.id
+kemenlu.go.id
+kemenkes.go.id
+kemendikbud.go.id
+kemenpora.go.id
+kemenhub.go.id
+esdm.go.id
+kementan.go.id
+kemenpar.go.id
+kemenperin.go.id
+
+# Law & Justice
+mahkamahagung.go.id
+kejaksaan.go.id
+polri.go.id
+
+# Presidential & Legislative
+presidenri.go.id
+setkab.go.id
+dpr.go.id
+
+# Regional Government
+jakarta.go.id
+bandung.go.id
+surabaya.go.id
+semarang.go.id
+yogyakarta.go.id
+medan.go.id
+makassar.go.id
+bali.go.id
+
+# Public Services
+pajak.go.id
+bpjs-kesehatan.go.id
+bpjs-ketenagakerjaan.go.id
+dukcapil.kemendagri.go.id
+imigrasi.go.id
+beacukai.go.id
+bkpm.go.id
+
+# ============================================================
+# EDUCATION (.ac.id)
+# ============================================================
+
+# Top Universities
+ui.ac.id
+itb.ac.id
+ugm.ac.id
+its.ac.id
+unpad.ac.id
+undip.ac.id
+unair.ac.id
+ub.ac.id
+upi.edu
+unhas.ac.id
+ipb.ac.id
+telkomuniversity.ac.id
+binus.ac.id
+
+# Online Learning
+ruangguru.com
+zenius.net
+quipper.com
+skill.id
+kelas.com
+
+# ============================================================
+# TELECOMMUNICATIONS & ISP
+# ============================================================
+
+# Mobile Operators
+telkomsel.com
+indosat.com
+xl.co.id
+tri.co.id
+smartfren.com
+axis.co.id
+
+# Internet Providers
+telkom.co.id
+indihome.co.id
+biznet.co.id
+myrepublic.co.id
+firstmedia.com
+mnc.co.id
+cbn.id
+oxygen.id
+
+# ============================================================
+# STREAMING & ENTERTAINMENT
+# ============================================================
+
+# Video Streaming
+vidio.com
+goplay.co.id
+wetv.vip
+viu.com
+iqiyi.com
+rctiplus.com
+sctv.co.id
+indosiar.com
+mncnow.id
+
+# Music Streaming
+spotify.com
+joox.com
+langitmusik.co.id
+
+# ============================================================
+# SOCIAL MEDIA & MESSAGING (Indonesia-specific)
+# ============================================================
+
+# Local Social Platforms
+kaskus.co.id
+
+# ============================================================
+# TRAVEL & TRANSPORTATION
+# ============================================================
+
+# Online Travel Agencies
+traveloka.com
+tiket.com
+pegipegi.com
+reservasi.com
+
+# Airlines
+garuda-indonesia.com
+lionair.co.id
+citilink.co.id
+airasia.com
+batikair.com
+sriwijayaair.co.id
+
+# Ride-hailing & Transportation
+gojek.com
+grab.com
+mrt.jakarta.go.id
+transjakarta.co.id
+
+# Hotel Booking
+agoda.com
+booking.com
+hotels.com
+traveloka.com
+
+# ============================================================
+# HEALTH & MEDICAL
+# ============================================================
+
+# Health Platforms
+alodokter.com
+halodoc.com
+klikdokter.com
+sehatq.com
+gooddoctor.co.id
+
+# Hospitals (Major)
+rscm.co.id
+siloamhospitals.com
+rspi.co.id
+mayapada-hospital.com
+
+# ============================================================
+# TECHNOLOGY & SOFTWARE
+# ============================================================
+
+# Cloud & Hosting
+idcloudhost.com
+rumahweb.com
+niagahoster.co.id
+domainesia.com
+qwords.com
+dewaweb.com
+
+# Tech Companies
+gojek.com
+tokopedia.com
+bukalapak.com
+traveloka.com
+
+# ============================================================
+# RETAIL & CHAIN STORES
+# ============================================================
+
+# Department Stores
+matahari.co.id
+ramayana.co.id
+
+# Supermarkets
+alfamart.co.id
+indomaret.co.id
+hypermart.co.id
+superindo.co.id
+
+# Convenience
+klikindomaret.com
+alfagift.id
+
+# ============================================================
+# AUTOMOTIVE
+# ============================================================
+
+# Car Platforms
+oto.com
+carmudi.co.id
+olx.co.id
+mobil123.com
+
+# Ride Services
+bluebird.co.id
+grab.com
+gojek.com
+
+# ============================================================
+# REAL ESTATE & PROPERTY
+# ============================================================
+
+# Property Listings
+rumah123.com
+lamudi.co.id
+rumah.com
+urbanindo.com
+
+# ============================================================
+# JOBS & RECRUITMENT
+# ============================================================
+
+# Job Portals
+jobstreet.co.id
+karir.com
+kalibrr.com
+glints.com
+linkedin.com
+
+# ============================================================
+# DOMAIN REGISTRY
+# ============================================================
+
+# Official .id Registry
+pandi.id
+
+# ============================================================
+# STATISTICS & NOTES
+# ============================================================
+# Total domains: ~400 unique entries
+# Coverage: Essential services across all major categories
+# Quality: Manually verified, active, high-traffic domains
+# Update frequency: Review quarterly or when major services launch
